@@ -1,50 +1,112 @@
-# Welcome to your Expo app 👋
+# Restate
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Restate is a React Native real estate app built with Expo Router, NativeWind, Express, and MongoDB. It includes demo Google-style auth, Mongo-backed property listings, search and filtering, a featured listings section, and a property details screen with agent, facilities, gallery, location, and review sections.
 
-## Get started
+## Features
+
+- Demo sign-in flow with session handling
+- MongoDB-backed property catalog
+- Featured and recommended property feeds
+- Search by query
+- Filter by property type
+- Dynamic property details screen
+- Seed script for local development data
+
+## Tech Stack
+
+- Expo
+- React Native
+- Expo Router
+- TypeScript
+- NativeWind
+- Express
+- MongoDB
+
+## Project Structure
+
+- `app/` app routes and screens
+- `components/` reusable UI components
+- `lib/` auth, property fetching, hooks, and seed data
+- `server/` Express API server
+- `constants/` static UI constants and icons
+
+## Getting Started
 
 1. Install dependencies
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Add a `.env.local` file
 
-## Learn more
+```env
+MONGODB_URI=mongodb://localhost:27017/real_state_db
+MONGODB_DB_NAME=restate
+EXPO_PUBLIC_AUTH_API_URL=http://localhost:3001
+AUTH_PORT=3001
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Seed the database
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run db:seed
+```
 
-## Join the community
+4. Start the API server
 
-Join our community of developers creating universal apps.
+```bash
+npm run auth:server
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+5. Start the Expo app
+
+```bash
+npm start
+```
+
+## Available Scripts
+
+- `npm start` runs Expo
+- `npm run android` opens Android
+- `npm run ios` opens iOS
+- `npm run web` opens web
+- `npm run auth:server` starts the Express server
+- `npm run db:seed` seeds MongoDB with sample property data
+- `npm run lint` runs linting
+
+## MongoDB Notes
+
+You do not need to create collections manually. The seed script creates and populates the main collections automatically:
+
+- `agents`
+- `reviews`
+- `galleries`
+- `properties`
+
+The auth server also uses:
+
+- `users`
+- `sessions`
+
+## Main API Endpoints
+
+- `GET /health`
+- `POST /auth/google-login`
+- `GET /auth/me`
+- `POST /auth/sign-out`
+- `GET /properties/latest`
+- `GET /properties`
+- `GET /properties/:id`
+
+## App Flow
+
+1. Sign in with the demo auth flow
+2. Browse featured listings and recommendations
+3. Search properties by text
+4. Filter by category
+5. Open a property to view full details
+
+## Status
+
+This project is set up for local development with seeded MongoDB data and a lightweight Express backend. It is a strong starter for a full real estate product with saved listings, booking flows, messaging, and production auth.
